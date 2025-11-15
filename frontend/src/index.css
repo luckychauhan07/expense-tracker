@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------- BASE STYLES ---------------------- */
+@layer base {
+	* {
+		@apply transition-colors duration-200;
+	}
+
+	html,
+	body,
+	#root {
+		height: 100%;
+		@apply antialiased;
+	}
+
+	body {
+		@apply bg-gradient-to-br from-gray-50 via-white to-gray-50;
+		@apply text-gray-900;
+	}
+}
+
+/* ---------------------- COMPONENTS ---------------------- */
+@layer components {
+	/* Glass effect */
+	.glass {
+		@apply bg-white/70 backdrop-blur-lg;
+		@apply border border-white/20;
+		@apply shadow-xl shadow-gray-200/50;
+	}
+
+	/* Neumorphic card */
+	.neumorphic {
+		@apply bg-gray-50;
+		@apply shadow-[8px_8px_16px_#d1d5db,-8px_-8px_16px_#ffffff];
+	}
+
+	/* Modern input */
+	.input-modern {
+		@apply w-full px-4 py-3 rounded-xl;
+		@apply bg-gray-50;
+		@apply border border-gray-200;
+		@apply focus:outline-none focus:ring-2 focus:ring-blue-500/50;
+		@apply focus:border-blue-500;
+		@apply transition-all duration-200;
+		@apply placeholder:text-gray-400;
+	}
+
+	/* Primary button */
+	.btn-primary {
+		@apply px-6 py-3 rounded-xl font-medium;
+		@apply bg-blue-600 text-white shadow-md;
+		@apply hover:bg-blue-700 active:scale-95;
+	}
+
+	/* Secondary button */
+	.btn-secondary {
+		@apply px-6 py-3 rounded-xl font-medium;
+		@apply bg-gray-200;
+		@apply text-gray-800;
+		@apply hover:bg-gray-300;
+		@apply active:scale-95 transition-all;
+	}
+
+	/* Card */
+	.card {
+		@apply rounded-2xl p-6;
+		@apply bg-white/80 backdrop-blur-sm;
+		@apply border border-gray-200/50;
+		@apply shadow-lg;
+		@apply hover:shadow-xl transition-all duration-300;
+	}
+
+	/* Floating Input Group */
+	.input-group {
+		@apply relative mb-6;
+	}
+
+	.input-floating {
+		@apply input-modern;
+		/* ❌ DO NOT ADD `@apply peer` */
+		/* ✔ Add className="peer input-floating" in JSX */
+	}
+
+	.label-floating {
+		@apply absolute left-4 top-3 text-gray-500;
+		@apply pointer-events-none;
+		@apply transition-all duration-200;
+		@apply peer-focus:text-blue-600;
+		@apply peer-focus:scale-90 peer-focus:-translate-y-6;
+		@apply peer-valid:scale-90 peer-valid:-translate-y-6;
+		@apply peer-valid:text-blue-600;
+		@apply peer-[&:not(:placeholder-shown)]:scale-90 peer-[&:not(:placeholder-shown)]:-translate-y-6;
+	}
+
+	/* Auto-float on value */
+	.input-floating:not(:placeholder-shown) + .label-floating,
+	.input-floating:focus + .label-floating {
+		@apply scale-90 -translate-y-6 text-blue-600;
+	}
+}
