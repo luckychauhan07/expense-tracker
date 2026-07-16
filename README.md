@@ -14,12 +14,10 @@ This app includes:
 -   Fully Deployable on Vercel + Render
 -   MongoDB Atlas Integration
 
-## 🚀 Live URLs (after deployment)
+## 🌐 Live Demo
 
-**Frontend:** https://YOUR_FRONTEND_URL  
-**Backend:** https://YOUR_BACKEND_URL
-
-Replace with your deployed URLs.
+- **Frontend (Vercel):** [Expense Tracker](https://expense-tracker-two-pied.vercel.app)
+- **Backend API (Render):** [Expense Tracker API](https://expense-tracker-krbw.onrender.com)
 
 ---
 
